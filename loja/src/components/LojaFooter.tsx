@@ -57,9 +57,6 @@ export const LojaFooter = ({ whatsappUrl }: { whatsappUrl?: string }) => (
             </span>
           ))}
         </div>
-        <p className={styles.footerText}>
-          Pagamentos processados com segurança pela InfinitePay.
-        </p>
       </div>
 
       <div className={styles.footerCol}>

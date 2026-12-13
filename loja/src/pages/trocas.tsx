@@ -288,7 +288,7 @@ export default function TrocasPage() {
         <ol>
           <li>Preencha a solicitação acima (precisa estar na conta usada na compra).</li>
           <li>O WhatsApp da loja abre com tudo preenchido: envie a mensagem e, em seguida, as fotos e o vídeo.</li>
-          <li>Respondemos em até {PRAZO_RESPOSTA_TROCA}.</li>
+          <li>Respondemos em até{" "}{PRAZO_RESPOSTA_TROCA}.</li>
           <li>Aprovado, mandamos o código de postagem dos Correios (quando a loja paga o frete) ou o endereço para envio.</li>
           <li>Embale bem, com todos os itens, e poste. A embalagem de volta também pode ser discreta.</li>
           <li>Quando o produto chegar e for conferido, enviamos o produto novo ou devolvemos o valor.</li>

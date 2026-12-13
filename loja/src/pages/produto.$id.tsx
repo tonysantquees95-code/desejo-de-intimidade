@@ -301,18 +301,18 @@ export default function ProdutoPage() {
                       >
                         <ShoppingBag size={18} /> {product.soldOut ? "Esgotado" : "Comprar agora"}
                       </Button>
-                      <Button
-                        size="lg"
-                        variant="outline"
-                        disabled={product.soldOut}
-                        aria-disabled={product.soldOut}
-                        onClick={() => {
-                          cart.add(product.id, quantity);
-                          toast("Adicionado ao carrinho");
-                        }}
-                      >
-                        {product.soldOut ? "Indisponível" : "Adicionar ao carrinho"}
-                      </Button>
+                      {!product.soldOut ? (
+                        <Button
+                          size="lg"
+                          variant="outline"
+                          onClick={() => {
+                            cart.add(product.id, quantity);
+                            toast("Adicionado ao carrinho");
+                          }}
+                        >
+                          Adicionar ao carrinho
+                        </Button>
+                      ) : null}
                     </div>
                   </>
                 ) : (

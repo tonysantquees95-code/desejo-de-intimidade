@@ -649,7 +649,17 @@ a.cardImageWrap {
   scroll-snap-type: x mandatory;
   padding: var(--spacing-2) var(--spacing-1) var(--spacing-4);
   scrollbar-width: thin;
-  scrollbar-color: var(--neon) transparent;
+  scrollbar-color: var(--border) transparent;
+}
+.promoTrack::-webkit-scrollbar {
+  height: 6px;
+}
+.promoTrack::-webkit-scrollbar-track {
+  background: transparent;
+}
+.promoTrack::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-full);
 }
 .promoCard {
   flex: 0 0 15rem;
