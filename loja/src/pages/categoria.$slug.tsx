@@ -2,6 +2,7 @@ import React from "react";
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
+import { LojaFooter } from "../components/LojaFooter";
 import { ProductCard } from "../components/ProductCard";
 import { Button } from "../components/Button";
 import { Skeleton } from "../components/Skeleton";
@@ -15,6 +16,17 @@ export default function CategoriaPage() {
   const category = productCategories.find((c) => c.slug === slug) ?? null;
   const { data, isFetching } = useCatalog();
   const products = (data?.products ?? []).filter((p) => p.category === category?.id);
+  const loadedEmpty = Boolean(data && category && products.length === 0);
+  const visibleOtherCategories = data
+    ? productCategories.filter(
+        (c) =>
+          c.id !== category?.id &&
+          data.products.some((product) => product.category === c.id),
+      )
+    : [];
+  const whatsappUrl = data?.whatsappNumber
+    ? `https://wa.me/${data.whatsappNumber}`
+    : undefined;
   const url = `${SITE_URL}/categoria/${slug}`;
 
   const jsonLd = category
@@ -56,7 +68,8 @@ export default function CategoriaPage() {
             content={`${category.text} Compre com entrega 100% discreta para todo o Brasil.`}
           />
         ) : null}
-        {category ? <link rel="canonical" href={url} /> : null}
+        {category && !loadedEmpty ? <link rel="canonical" href={url} /> : null}
+        {!category || loadedEmpty ? <meta name="robots" content="noindex,follow" /> : null}
         <meta name="rating" content="adult" />
         {category ? <meta property="og:type" content="website" /> : null}
         {category ? <meta property="og:title" content={`${category.title} | Desejo de Intimidade`} /> : null}
@@ -72,7 +85,7 @@ export default function CategoriaPage() {
           </script>
         ))}
       </Helmet>
-      <SiteHeader />
+      <SiteHeader whatsappUrl={whatsappUrl} />
       <main className={styles.main}>
         {!category ? (
           <div className={styles.notFound}>
@@ -92,7 +105,15 @@ export default function CategoriaPage() {
             {isFetching && !data ? (
               <Skeleton className={styles.skeleton} />
             ) : products.length === 0 ? (
-              <p className={styles.lead}>Novidades chegando em breve nesta categoria.</p>
+              <div className={styles.notFound}>
+                <p className={styles.lead}>
+                  Esta categoria está sem produtos no momento. Veja as categorias
+                  disponíveis abaixo ou fale com a loja pelo WhatsApp.
+                </p>
+                <Button asChild>
+                  <Link to="/#categorias">Ver categorias disponíveis</Link>
+                </Button>
+              </div>
             ) : (
               <ul className={styles.grid}>
                 {products.map((p) => (
@@ -104,9 +125,7 @@ export default function CategoriaPage() {
             <nav aria-label="Outras categorias" className={styles.others}>
               <h2 className={styles.othersTitle}>Outras categorias</h2>
               <ul className={styles.otherList}>
-                {productCategories
-                  .filter((c) => c.id !== category.id)
-                  .map((c) => (
+                {visibleOtherCategories.map((c) => (
                     <li key={c.id}>
                       <Link to={`/categoria/${c.slug}`}>{c.title}</Link>
                     </li>
@@ -116,6 +135,7 @@ export default function CategoriaPage() {
           </>
         )}
       </main>
+      <LojaFooter whatsappUrl={whatsappUrl} />
     </div>
   );
 }

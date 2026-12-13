@@ -13,6 +13,7 @@ import {
   CreditCard,
 } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
+import { LojaFooter } from "../components/LojaFooter";
 import { PriceBlock } from "../components/PriceBlock";
 import { Button } from "../components/Button";
 import { Input } from "../components/Input";
@@ -121,7 +122,9 @@ export default function ProdutoPage() {
             url: productUrl,
             priceCurrency: "BRL",
             price: (unit / 100).toFixed(2),
-            availability: "https://schema.org/InStock",
+            availability: product.soldOut
+              ? "https://schema.org/OutOfStock"
+              : "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
           },
           ...(reviews.data && reviews.data.count > 0
@@ -192,7 +195,7 @@ export default function ProdutoPage() {
           <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
         ) : null}
       </Helmet>
-      <SiteHeader />
+      <SiteHeader whatsappUrl={whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined} />
       <main className={styles.main}>
         <Link to="/#categorias" className={styles.back}>
           <ArrowLeft size={16} /> Voltar à loja
@@ -210,10 +213,20 @@ export default function ProdutoPage() {
         ) : (
           <>
             <section className={styles.top}>
-              <div className={styles.imageWrap}>
+              <div className={`${styles.imageWrap} ${product.soldOut ? styles.soldOutImageWrap : ""}`}>
                 {product.imageUrl ? (
-                  <img src={product.imageUrl} alt={product.name} className={styles.image} />
+                  <img
+                    src={product.imageUrl}
+                    alt={product.name}
+                    width={900}
+                    height={1200}
+                    decoding="async"
+                    fetchPriority="high"
+                    sizes="(min-width: 860px) 50vw, 100vw"
+                    className={styles.image}
+                  />
                 ) : null}
+                {product.soldOut ? <span className={styles.soldOutBadge}>Esgotado</span> : null}
               </div>
 
               <div className={styles.info}>
@@ -238,8 +251,14 @@ export default function ProdutoPage() {
                       priceCents={unit}
                       compareAtCents={product.compareAtCents}
                       large
+                      soldOut={product.soldOut}
                     />
-                    {promo ? (
+                    {product.soldOut ? (
+                      <p className={styles.note}>
+                        Este produto está esgotado no momento. Fale com a loja pelo
+                        WhatsApp para tirar dúvidas.
+                      </p>
+                    ) : promo ? (
                       <p className={styles.note}>
                         Produto em promoção: o desconto de {PIX_DISCOUNT_PERCENT}% no Pix
                         não se aplica.
@@ -253,6 +272,7 @@ export default function ProdutoPage() {
                           variant="outline"
                           size="icon-sm"
                           aria-label="Diminuir"
+                          disabled={product.soldOut}
                           onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                         >
                           <Minus size={14} />
@@ -263,6 +283,7 @@ export default function ProdutoPage() {
                           variant="outline"
                           size="icon-sm"
                           aria-label="Aumentar"
+                          disabled={product.soldOut}
                           onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                         >
                           <Plus size={14} />
@@ -271,11 +292,9 @@ export default function ProdutoPage() {
                       <Button
                         size="lg"
                         className={styles.glow}
+                        disabled={product.soldOut}
+                        aria-disabled={product.soldOut}
                         onClick={() => {
-                          if (product.soldOut) {
-                            toast("Produto esgotado");
-                            return;
-                          }
                           cart.add(product.id, quantity);
                           navigate("/carrinho");
                         }}
@@ -285,16 +304,14 @@ export default function ProdutoPage() {
                       <Button
                         size="lg"
                         variant="outline"
+                        disabled={product.soldOut}
+                        aria-disabled={product.soldOut}
                         onClick={() => {
-                          if (product.soldOut) {
-                            toast("Produto esgotado");
-                            return;
-                          }
                           cart.add(product.id, quantity);
                           toast("Adicionado ao carrinho");
                         }}
                       >
-                        Adicionar ao carrinho
+                        {product.soldOut ? "Indisponível" : "Adicionar ao carrinho"}
                       </Button>
                     </div>
                   </>
@@ -321,6 +338,7 @@ export default function ProdutoPage() {
               </div>
             </section>
 
+            {!product.soldOut ? (
             <section className={styles.cards}>
               {lineTotal !== null && unit !== null ? (
                 <div className={styles.card}>
@@ -404,6 +422,7 @@ export default function ProdutoPage() {
                 )}
               </div>
             </section>
+            ) : null}
 
             {specRows.length > 0 ? (
               <section className={styles.card}>
@@ -460,6 +479,7 @@ export default function ProdutoPage() {
           </>
         )}
       </main>
+      <LojaFooter whatsappUrl={whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined} />
     </div>
   );
 }

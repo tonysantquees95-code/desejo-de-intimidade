@@ -4,12 +4,18 @@ import styles from "./privacidade.module.css";
 
 const EMAIL = "desejodeintimidade@gmail.com";
 const WHATSAPP = "(51) 98181-1400";
-const ATUALIZADA = "5 de novembro de 2026";
+const ATUALIZADA = "12 de dezembro de 2026";
 
 /** Política de privacidade e termos de uso (LGPD). Também é o endereço pedido pela Meta para o app do Instagram. */
 export default function PrivacidadePage() {
   return (
-    <ShopLayout title="Privacidade e termos" subtitle={`Política de privacidade e termos de uso da Desejo de Intimidade. Atualizada em ${ATUALIZADA}.`}>
+    <ShopLayout
+      title="Privacidade e termos"
+      subtitle={`Política de privacidade e termos de uso da Desejo de Intimidade. Atualizada em ${ATUALIZADA}.`}
+      indexable
+      description="Política de privacidade e termos de uso da Desejo de Intimidade: dados usados, compartilhamento, discrição, direitos e exclusão de dados."
+      canonicalPath="/privacidade"
+    >
       <article className={styles.texto}>
         <h2>1. Quem cuida dos seus dados</h2>
         <p>
@@ -34,7 +40,7 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong>Atendimento:</strong> as mensagens que você manda pelo site, WhatsApp ou Direct do Instagram, para responder suas
-            dúvidas. A assistente virtual Vênus pode responder automaticamente; quando necessário, alguém da equipe assume.
+            dúvidas. A assistente virtual Mayvis AI pode ajudar nas respostas; quando necessário, alguém da equipe assume.
           </li>
           <li>
             <strong>Avisos:</strong> se você permitir, notificações sobre o seu pedido.
@@ -47,11 +53,11 @@ export default function PrivacidadePage() {
         <ul>
           <li>InfinitePay (pagamentos);</li>
           <li>Melhor Envio e Correios, ou o entregador por motoboy em Porto Alegre (entregas);</li>
-          <li>Floot (hospedagem do site e do banco de dados);</li>
+          <li>Cloudflare (hospedagem do site, execução do Worker e banco de dados D1);</li>
           <li>Meta (WhatsApp e Instagram), quando você fala com a loja por esses canais;</li>
           <li>
-            serviços de inteligência artificial (Groq, Cloudflare e Google Gemini), que recebem só o texto da pergunta para a Vênus
-            responder, sem o seu nome, CPF, telefone ou endereço.
+            serviços de inteligência artificial (Groq, Cloudflare e Google Gemini), quando usados, que recebem só o texto da pergunta
+            para a Mayvis AI responder, sem o seu nome, CPF, telefone ou endereço.
           </li>
         </ul>
         <p>Também podemos informar dados quando a lei ou uma autoridade exigir.</p>

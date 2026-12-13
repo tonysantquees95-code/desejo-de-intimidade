@@ -23,6 +23,9 @@
   font-size: 0.8125rem;
 }
 .breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--muted-foreground);
   text-decoration: none;
 }
@@ -81,7 +84,9 @@
   gap: var(--spacing-2);
 }
 .otherList a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--spacing-2) var(--spacing-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);

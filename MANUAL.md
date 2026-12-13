@@ -20,4 +20,5 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-12 | Leva de confiança/SEO da loja: depoimentos só com avaliações reais, esgotado consistente, categorias vazias ocultas, carregamento inicial, privacidade Cloudflare/Mayvis, páginas de confiança indexáveis, navegação mobile e rodapé público reutilizável | `loja/src`, `loja/index.html`, `loja/web/main.tsx` |
 | 2026-11-27 | Manual criado | `MANUAL.md` |

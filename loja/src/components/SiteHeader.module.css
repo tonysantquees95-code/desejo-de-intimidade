@@ -62,6 +62,34 @@
 .nav a:hover {
   color: var(--neon);
 }
+.mobileNav {
+  display: flex;
+  gap: var(--spacing-2);
+  overflow-x: auto;
+  padding: 0 var(--spacing-4) var(--spacing-3);
+  scrollbar-width: none;
+}
+.mobileNav::-webkit-scrollbar {
+  display: none;
+}
+.mobileNav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--spacing-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mobileNav a:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
 .actions {
   display: flex;
   align-items: center;
@@ -71,6 +99,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   gap: var(--spacing-2);
   padding: var(--spacing-2);
   color: var(--foreground);
@@ -121,6 +152,9 @@
   }
 }
 @media (min-width: 1100px) {
+  .mobileNav {
+    display: none;
+  }
   .logoText {
     font-size: 1.4rem;
   }

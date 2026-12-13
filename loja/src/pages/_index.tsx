@@ -18,7 +18,7 @@ import { Button } from "../components/Button";
 import { Badge } from "../components/Badge";
 import { Skeleton } from "../components/Skeleton";
 import { SiteHeader } from "../components/SiteHeader";
-import { InstalarApp } from "../components/InstalarApp";
+import { LojaFooter } from "../components/LojaFooter";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/Tabs";
 import { useScrollReveal } from "../helpers/useScrollReveal";
 import { useCatalog } from "../helpers/useCatalog";
@@ -62,8 +62,6 @@ const discretion = [
     text: "Acompanhe o pedido em tempo real e receba com segurança.",
   },
 ];
-
-const payments = ["Pix", "Visa", "Mastercard", "Elo"];
 
 const faqs = [
   {
@@ -128,6 +126,11 @@ export default function IndexPage() {
   const cart = useCart();
   const reviews = data?.reviews ?? [];
   const promos = (data?.products ?? []).filter((p) => isPromotion(p));
+  const visibleCategories = data
+    ? productCategories.filter((c) =>
+        data.products.some((product) => product.category === c.id),
+      )
+    : [];
   const promoRef = useRef<HTMLDivElement>(null);
   const scrollPromos = (direction: -1 | 1) =>
     promoRef.current?.scrollBy({ left: direction * 300, behavior: "smooth" });
@@ -189,7 +192,7 @@ export default function IndexPage() {
         />
       </Helmet>
 
-      <SiteHeader whatsappUrl={generalWhatsapp} />
+      <SiteHeader whatsappUrl={generalWhatsapp} showTestimonials={reviews.length > 0} />
 
       <main id="topo">
         <section className={styles.hero}>
@@ -223,6 +226,10 @@ export default function IndexPage() {
                 className={styles.heroImage}
                 src="/_cdn/static/5b5c9cb0-4e1a-49a5-8bb9-8e550cd0130c.png"
                 alt="Novidades do sex shop Desejo de Intimidade"
+                width={1200}
+                height={900}
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
           </div>
@@ -240,12 +247,12 @@ export default function IndexPage() {
                 <ChevronLeft />
               </button>
               <div className={styles.catTrack} ref={catStripRef}>
-                {productCategories.map((c) => {
+                {visibleCategories.map((c) => {
                   const img = categoryImage(c.id);
                   return (
                     <Link key={c.id} to={`/categoria/${c.slug}`} className={styles.catTile}>
                       <span className={styles.catTileImg}>
-                        {img ? <img src={img} alt="" loading="lazy" /> : <Sparkles size={28} />}
+                        {img ? <img src={img} alt="" width={208} height={208} loading="lazy" decoding="async" /> : <Sparkles size={28} />}
                       </span>
                       <span className={styles.catTileLabel}>{c.title}</span>
                     </Link>
@@ -280,15 +287,24 @@ export default function IndexPage() {
                 </button>
                 <div className={styles.promoTrack} ref={promoRef}>
                   {promos.map((p) => (
-                    <div key={p.id} className={styles.promoCard}>
+                    <div key={p.id} className={`${styles.promoCard} ${p.soldOut ? styles.soldOutCard : ""}`}>
                       <Link
                         to={`/produto/${p.id}`}
                         className={styles.promoImage}
                         aria-label={`Ver ${p.name}`}
                       >
                         {p.imageUrl ? (
-                          <img src={p.imageUrl} alt={p.name} loading="lazy" />
+                          <img
+                            src={p.imageUrl}
+                            alt={p.name}
+                            width={600}
+                            height={800}
+                            loading="lazy"
+                            decoding="async"
+                            sizes="(min-width: 720px) 240px, 70vw"
+                          />
                         ) : null}
+                        {p.soldOut ? <span className={styles.soldOutBadge}>Esgotado</span> : null}
                       </Link>
                       <div className={styles.promoBody}>
                         <h3 className={styles.promoTitle}>
@@ -297,15 +313,14 @@ export default function IndexPage() {
                         <PriceBlock
                           priceCents={p.priceCents as number}
                           compareAtCents={p.compareAtCents}
+                          soldOut={p.soldOut}
                         />
                         <Button
                           size="sm"
                           className={styles.glowBtn}
+                          disabled={p.soldOut}
+                          aria-disabled={p.soldOut}
                           onClick={() => {
-                            if (p.soldOut) {
-                              toast("Produto esgotado");
-                              return;
-                            }
                             cart.add(p.id);
                             toast("Adicionado ao carrinho");
                           }}
@@ -333,15 +348,28 @@ export default function IndexPage() {
           <div className={`${styles.container} ${styles.reveal}`} ref={catRef}>
             <p className={styles.eyebrow}>Nossas categorias</p>
             <h2 className={styles.sectionTitle}>Escolha o seu universo</h2>
-            <Tabs defaultValue={productCategories[0].id}>
+            {isFetching && !data ? (
+              <div className={styles.grid} aria-label="Carregando categorias">
+                {[0, 1, 2].map((i) => (
+                  <Skeleton key={i} className={styles.cardSkeleton} />
+                ))}
+              </div>
+            ) : isError ? (
+              <p className={styles.catText}>
+                Não foi possível carregar os produtos agora. Tente novamente em instantes.
+              </p>
+            ) : visibleCategories.length === 0 ? (
+              <p className={styles.catText}>Nenhuma categoria disponível no momento.</p>
+            ) : (
+            <Tabs key={visibleCategories[0].id} defaultValue={visibleCategories[0].id}>
               <TabsList className={styles.tabsList}>
-                {productCategories.map((c) => (
+                {visibleCategories.map((c) => (
                   <TabsTrigger key={c.id} value={c.id} className={styles.tabsTrigger}>
                     {c.title}
                   </TabsTrigger>
                 ))}
               </TabsList>
-              {productCategories.map((c) => {
+              {visibleCategories.map((c) => {
                 const items = (data?.products ?? []).filter(
                   (p) => p.category === c.id,
                 );
@@ -370,7 +398,7 @@ export default function IndexPage() {
                     ) : (
                       <div className={styles.grid}>
                         {items.map((p) => (
-                          <div key={p.id} className={styles.card}>
+                          <div key={p.id} className={`${styles.card} ${p.soldOut ? styles.soldOutCard : ""}`}>
                             <Link
                               to={`/produto/${p.id}`}
                               className={styles.cardImageWrap}
@@ -381,9 +409,14 @@ export default function IndexPage() {
                                   className={styles.cardImage}
                                   src={p.imageUrl}
                                   alt={p.name}
+                                  width={600}
+                                  height={800}
                                   loading="lazy"
+                                  decoding="async"
+                                  sizes="(min-width: 960px) 33vw, (min-width: 560px) 50vw, 100vw"
                                 />
                               ) : null}
+                              {p.soldOut ? <span className={styles.soldOutBadge}>Esgotado</span> : null}
                             </Link>
                             <div className={styles.cardBody}>
                               <h3 className={styles.cardTitle}>
@@ -398,6 +431,7 @@ export default function IndexPage() {
                                 <PriceBlock
                                   priceCents={p.priceCents}
                                   compareAtCents={p.compareAtCents}
+                                  soldOut={p.soldOut}
                                 />
                               ) : null}
                               <div className={styles.cardActions}>
@@ -405,12 +439,10 @@ export default function IndexPage() {
                                   <Button
                                     size="sm"
                                     className={styles.glowBtn}
+                                    disabled={p.soldOut}
+                                    aria-disabled={p.soldOut}
                                     onClick={() => {
-                                      if (p.soldOut) {
-                              toast("Produto esgotado");
-                              return;
-                            }
-                            cart.add(p.id);
+                                      cart.add(p.id);
                                       toast("Adicionado ao carrinho");
                                     }}
                                   >
@@ -441,6 +473,7 @@ export default function IndexPage() {
                 );
               })}
             </Tabs>
+            )}
           </div>
         </section>
 
@@ -528,70 +561,7 @@ export default function IndexPage() {
           </div>
         </section>
 
-      <footer id="contato" className={styles.footer}>
-        <div className={styles.footerInner}>
-          <div className={styles.footerCol}>
-            <span className={styles.logoText}>
-              Desejo <em>de</em> Intimidade
-            </span>
-            <p className={styles.footerText}>
-              Sex shop online com elegância, respeito e discrição. Venda
-              exclusiva para maiores de 18 anos.
-            </p>
-          </div>
-
-          <div className={styles.footerCol}>
-            <h4 className={styles.footerTitle}>Redes sociais</h4>
-            <div className={styles.socials}>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram @desejodeintimidade"
-                className={styles.instaPill}
-              >
-                <Instagram size={20} /> @{INSTAGRAM_HANDLE}
-              </a>
-              <a href={generalWhatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <MessageCircle size={20} />
-              </a>
-            </div>
-          </div>
-
-          <div className={styles.footerCol}>
-            <h4 className={styles.footerTitle}>Formas de pagamento</h4>
-            <div className={styles.payments}>
-              {payments.map((p) => (
-                <span key={p} className={styles.payChip}>
-                  {p}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.footerCol}>
-            <h4 className={styles.footerTitle}>Fale conosco</h4>
-            <Button asChild size="lg" className={styles.glowBtn}>
-              <a href={generalWhatsapp} target="_blank" rel="noopener noreferrer">
-                <MessageCircle /> Chamar no WhatsApp
-              </a>
-            </Button>
-            <InstalarApp />
-          </div>
-        </div>
-        <div className={styles.copy}>
-          © {new Date().getFullYear()} Desejo de Intimidade. Todos os direitos reservados.{" "}
-          <a href="/trocas" className={styles.adminLink}>
-            Trocas e devoluções
-          </a>{" "}
-          <a href="/privacidade" className={styles.adminLink}>
-            Privacidade
-          </a>{" "}
-          <a href="/login" className={styles.adminLink}>
-            Área da loja
-          </a>
-        </div>
-      </footer>
+      <LojaFooter whatsappUrl={generalWhatsapp} />
     </div>
   );
 }
