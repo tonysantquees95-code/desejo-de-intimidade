@@ -209,7 +209,13 @@ function Solicitar() {
 /** Política de trocas e devoluções + formulário de solicitação. */
 export default function TrocasPage() {
   return (
-    <ShopLayout title="Trocas e devoluções" subtitle={`Como desistir, trocar ou devolver uma compra. Atualizada em ${ATUALIZADA}.`}>
+    <ShopLayout
+      title="Trocas e devoluções"
+      subtitle={`Como desistir, trocar ou devolver uma compra. Atualizada em ${ATUALIZADA}.`}
+      indexable
+      description="Trocas e devoluções da Desejo de Intimidade: desistência, defeito, produto errado, troca por tamanho ou cor e como o dinheiro volta."
+      canonicalPath="/trocas"
+    >
       <div className={styles.resumo}>
         <div className={styles.resumoItem}>
           <strong>Desistiu? 7 dias</strong>

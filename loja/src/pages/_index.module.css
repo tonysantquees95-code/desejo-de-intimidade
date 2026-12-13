@@ -257,6 +257,7 @@
   margin-bottom: var(--spacing-8);
 }
 .tabsTrigger {
+  min-height: 44px;
   color: var(--foreground);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
@@ -310,6 +311,7 @@
   transform: translateY(-4px);
 }
 .cardImageWrap {
+  position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #000;
@@ -667,6 +669,7 @@ a.cardImageWrap {
   box-shadow: 0 0 24px var(--neon-soft);
 }
 .promoImage {
+  position: relative;
   display: block;
   aspect-ratio: 3 / 4;
   background: #000;
@@ -697,8 +700,8 @@ a.cardImageWrap {
 .promoArrow {
   display: none;
   flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
   background: transparent;
   color: var(--neon);
@@ -788,4 +791,37 @@ a.cardImageWrap {
   text-align: center;
   font-size: 0.8125rem;
   color: var(--muted-foreground);
+}
+
+.soldOutCard .cardImage,
+.soldOutCard .promoImage img {
+  filter: grayscale(0.65);
+  opacity: 0.62;
+}
+.soldOutBadge {
+  position: absolute;
+  top: var(--spacing-3);
+  left: var(--spacing-3);
+  z-index: 1;
+  padding: var(--spacing-1) var(--spacing-3);
+  border: 1px solid var(--foreground);
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.88);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (max-width: 639px) {
+  .cardActions :global(button),
+  .cardActions :global(a),
+  .promoBody :global(button) {
+    min-height: 44px;
+  }
+  .faqQuestion {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
 }

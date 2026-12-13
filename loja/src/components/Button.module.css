@@ -30,7 +30,8 @@
   /* Keyboard focus: a soft neutral halo, the same on every small control. */
   .button:focus-visible {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-    outline: none;
+    outline: 3px solid var(--neon, #ff2e97);
+    outline-offset: 3px;
   }
 
   /* Sizes */
@@ -239,5 +240,20 @@
     cursor: not-allowed;
     pointer-events: none;
     box-shadow: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .sm,
+  .md,
+  .icon,
+  .icon-sm,
+  .icon-md {
+    min-height: 44px;
+  }
+  .icon,
+  .icon-sm,
+  .icon-md {
+    min-width: 44px;
   }
 }

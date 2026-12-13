@@ -39,4 +39,12 @@
 }
 .large .pix {
   font-size: 0.9375rem;
+}.soldOut .price {
+  color: var(--muted-foreground);
+}
+.reference {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }

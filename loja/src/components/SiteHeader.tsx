@@ -12,7 +12,13 @@ import styles from "./SiteHeader.module.css";
 const LOGO_URL =
   "/_cdn/static/5fca2697-82ee-406c-9472-4a112f72f1b7-C-pia-de-C-pia-de-Logotipo-Boutique_20261026_013613_0000.png";
 
-export const SiteHeader = ({ whatsappUrl }: { whatsappUrl?: string }) => {
+export const SiteHeader = ({
+  whatsappUrl,
+  showTestimonials = false,
+}: {
+  whatsappUrl?: string;
+  showTestimonials?: boolean;
+}) => {
   const { authState } = useAuth();
   const { count } = useCart();
   const loggedIn = authState.type === "authenticated";
@@ -31,7 +37,7 @@ export const SiteHeader = ({ whatsappUrl }: { whatsappUrl?: string }) => {
       </Helmet>
       <div className={styles.inner}>
         <Link to="/" className={styles.logo} aria-label="Desejo de Intimidade">
-          <img className={styles.logoImage} src={LOGO_URL} alt="Logo Desejo de Intimidade" />
+          <img className={styles.logoImage} src={LOGO_URL} alt="Logo Desejo de Intimidade" width={76} height={76} decoding="async" />
           {/* Nome em neon, no estilo do logo: letras contornadas com traço grosso e brilho */}
           <span className={styles.logoText}>
             <span>Desejo de</span>
@@ -42,7 +48,8 @@ export const SiteHeader = ({ whatsappUrl }: { whatsappUrl?: string }) => {
         <nav className={styles.nav} aria-label="Principal">
           <Link to="/#categorias">Categorias</Link>
           <Link to="/#discricao">Entrega discreta</Link>
-          <Link to="/#depoimentos">Depoimentos</Link>
+          {showTestimonials ? <Link to="/#depoimentos">Depoimentos</Link> : null}
+          <Link to="/#perguntas-frequentes">Dúvidas</Link>
           <Link to="/#contato">Contato</Link>
         </nav>
 
@@ -71,6 +78,13 @@ export const SiteHeader = ({ whatsappUrl }: { whatsappUrl?: string }) => {
           ) : null}
         </div>
       </div>
+      <nav className={styles.mobileNav} aria-label="Principal no celular">
+        <Link to="/#categorias">Categorias</Link>
+        <Link to="/#discricao">Entrega discreta</Link>
+        {showTestimonials ? <Link to="/#depoimentos">Depoimentos</Link> : null}
+        <Link to="/#perguntas-frequentes">Dúvidas</Link>
+        <Link to="/#contato">Contato</Link>
+      </nav>
       {/* Aviso "tenha o app": só no celular, some quando já instalado ou se fechar */}
       <InstalarApp variante="faixa" />
       {/* Atendente virtual (orbe rosa no canto): em todas as páginas da loja, fora do painel. */}

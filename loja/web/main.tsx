@@ -27,6 +27,30 @@ const rotas = Object.entries(paginas).map(([arquivo, carregar]) => {
   return { caminho: endereco(nome), elemento };
 });
 
+function CarregandoLoja() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        minHeight: "60vh",
+        display: "grid",
+        placeItems: "center",
+        color: "var(--foreground, #fff)",
+        textAlign: "center",
+        padding: 24,
+      }}
+    >
+      <div>
+        <p style={{ color: "var(--neon, #ff2e97)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          Desejo de Intimidade
+        </p>
+        <p>Carregando a loja com discrição…</p>
+      </div>
+    </div>
+  );
+}
+
 function NaoEncontrada() {
   return (
     <div style={{ minHeight: "60vh", display: "grid", placeItems: "center", color: "var(--foreground, #fff)", textAlign: "center", padding: 24 }}>
@@ -42,7 +66,7 @@ createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
       <GlobalContextProviders>
-        <Suspense fallback={null}>
+        <Suspense fallback={<CarregandoLoja />}>
           <Routes>
             {rotas.map((r) => (
               <Route key={r.caminho} path={r.caminho} element={r.elemento} />

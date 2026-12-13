@@ -18,11 +18,21 @@ export const ProductCard = ({
   const cart = useCart();
   const href = `/produto/${product.id}`;
   return (
-    <li className={styles.card}>
+    <li className={`${styles.card} ${product.soldOut ? styles.soldOutCard : ""}`}>
       <Link to={href} className={styles.imageWrap} aria-label={`Ver ${product.name}`}>
         {product.imageUrl ? (
-          <img src={product.imageUrl} alt={product.name} loading="lazy" className={styles.image} />
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            width={600}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            sizes="(min-width: 960px) 33vw, (min-width: 560px) 50vw, 100vw"
+            className={styles.image}
+          />
         ) : null}
+        {product.soldOut ? <span className={styles.soldOutBadge}>Esgotado</span> : null}
       </Link>
       <div className={styles.body}>
         <h2 className={styles.title}>
@@ -30,18 +40,16 @@ export const ProductCard = ({
         </h2>
         {product.description ? <p className={styles.text}>{product.description}</p> : null}
         {product.priceCents !== null ? (
-          <PriceBlock priceCents={product.priceCents} compareAtCents={product.compareAtCents} />
+          <PriceBlock priceCents={product.priceCents} compareAtCents={product.compareAtCents} soldOut={product.soldOut} />
         ) : null}
         <div className={styles.actions}>
           {product.priceCents !== null ? (
             <Button
               size="sm"
               className={styles.glow}
+              disabled={product.soldOut}
+              aria-disabled={product.soldOut}
               onClick={() => {
-                if (product.soldOut) {
-                  toast("Produto esgotado");
-                  return;
-                }
                 cart.add(product.id);
                 toast("Adicionado ao carrinho");
               }}

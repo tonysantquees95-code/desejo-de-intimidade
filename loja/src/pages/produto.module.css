@@ -15,6 +15,7 @@
 .back {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: var(--spacing-2);
   color: var(--muted-foreground);
   text-decoration: none;
@@ -45,6 +46,7 @@
   }
 }
 .imageWrap {
+  position: relative;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -248,4 +250,34 @@
 .reviewText {
   margin: var(--spacing-2) 0 0;
   line-height: 1.6;
+}
+.soldOutImageWrap .image {
+  filter: grayscale(0.65);
+  opacity: 0.62;
+}
+.soldOutBadge {
+  position: absolute;
+  top: var(--spacing-4);
+  left: var(--spacing-4);
+  z-index: 1;
+  padding: var(--spacing-2) var(--spacing-4);
+  border: 1px solid var(--foreground);
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.88);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (max-width: 639px) {
+  .buy :global(button),
+  .doubts,
+  .cepForm :global(button) {
+    min-height: 44px;
+  }
+  .qty :global(button) {
+    width: 44px;
+    height: 44px;
+  }
 }

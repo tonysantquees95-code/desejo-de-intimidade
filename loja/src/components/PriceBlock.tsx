@@ -12,13 +12,23 @@ export const PriceBlock = ({
   priceCents,
   compareAtCents,
   large,
+  soldOut = false,
 }: {
   priceCents: number;
   compareAtCents: number | null;
   large?: boolean;
+  soldOut?: boolean;
 }) => {
   const info = { priceCents, compareAtCents };
   const promo = isPromotion(info);
+  if (soldOut) {
+    return (
+      <div className={`${styles.block} ${styles.soldOut} ${large ? styles.large : ""}`}>
+        <span className={styles.reference}>Preço de referência</span>
+        <span className={styles.price}>{formatCents(priceCents)}</span>
+      </div>
+    );
+  }
   return (
     <div className={`${styles.block} ${large ? styles.large : ""}`}>
       {promo ? (
