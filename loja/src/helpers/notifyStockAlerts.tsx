@@ -33,16 +33,15 @@ export async function notifyStockAlerts(alerts: StockAlert[]): Promise<void> {
 
   for (const admin of admins) {
     try {
-      const result = await sendEmail({
+      await sendEmail({
         from: FROM,
         to: admin.email,
         subject,
         text: lines.join("\n"),
         html,
       });
-      console.log("aviso de estoque enviado", admin.email, JSON.stringify(result));
     } catch (error) {
-      console.error("aviso de estoque não enviado", admin.email, error);
+      console.error("aviso de estoque não enviado", error);
     }
   }
 }
