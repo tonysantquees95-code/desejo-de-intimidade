@@ -5,6 +5,7 @@
 import React, { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Helmet } from "react-helmet";
 import "../src/base.css";
 import { GlobalContextProviders } from "../src/components/_globalContextProviders";
 import { RodapeVetorial } from "../src/components/RodapeVetorial";
@@ -54,6 +55,10 @@ function CarregandoLoja() {
 function NaoEncontrada() {
   return (
     <div style={{ minHeight: "60vh", display: "grid", placeItems: "center", color: "var(--foreground, #fff)", textAlign: "center", padding: 24 }}>
+      <Helmet>
+        <title>Página não encontrada | Desejo de Intimidade</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <div>
         <h1 style={{ fontFamily: "var(--font-family-heading)" }}>Página não encontrada</h1>
         <a href="/" style={{ color: "var(--primary, #ff2d95)" }}>Voltar para a loja</a>

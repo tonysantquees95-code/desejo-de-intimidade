@@ -34,5 +34,11 @@ export async function handle(_request: Request) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>`;
-  return new Response(xml, { headers: { "Content-Type": "application/xml" } });
+  return new Response(xml, {
+    headers: {
+      "Content-Type": "application/xml",
+      // Catálogo muda pouco: 1h de cache poupa o D1 a cada visita de robô.
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
 }

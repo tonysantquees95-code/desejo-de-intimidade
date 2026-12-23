@@ -1,0 +1,23 @@
+# Desejo de Intimidade
+
+> Sex shop online brasileiro, com entrega 100% discreta para todo o Brasil. Loja para maiores de 18 anos.
+
+## Categorias
+
+- [Géis e lubrificantes](https://desejo-de-intimidade.tonysantquees95.workers.dev/categoria/geis-e-lubrificantes)
+- [Excitantes e retardantes](https://desejo-de-intimidade.tonysantquees95.workers.dev/categoria/excitantes-e-retardantes)
+- [Vibradores](https://desejo-de-intimidade.tonysantquees95.workers.dev/categoria/vibradores)
+- [Masturbadores masculinos](https://desejo-de-intimidade.tonysantquees95.workers.dev/categoria/masturbadores-masculinos)
+- [Fantasias e lingerie](https://desejo-de-intimidade.tonysantquees95.workers.dev/categoria/fantasias-e-lingerie)
+- [Acessórios e BDSM](https://desejo-de-intimidade.tonysantquees95.workers.dev/categoria/acessorios-e-bdsm)
+
+## Páginas principais
+
+- [Início](https://desejo-de-intimidade.tonysantquees95.workers.dev/): catálogo completo da loja
+- [Privacidade](https://desejo-de-intimidade.tonysantquees95.workers.dev/privacidade): como os dados são tratados
+- [Trocas e devoluções](https://desejo-de-intimidade.tonysantquees95.workers.dev/trocas): prazos e regras de troca
+- [Sitemap](https://desejo-de-intimidade.tonysantquees95.workers.dev/sitemap.xml): todas as páginas e produtos
+
+## Contato
+
+- Instagram: https://www.instagram.com/desejodeintimidade/

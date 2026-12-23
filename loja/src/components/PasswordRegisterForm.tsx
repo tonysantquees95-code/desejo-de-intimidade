@@ -66,7 +66,6 @@ export const PasswordRegisterForm: React.FC<PasswordRegisterFormProps> = ({
 
     try {
       const result = await postRegister(data);
-      console.log("Registration successful for:", data.email);
       onLogin(result.user);
     } catch (err) {
       console.error("Registration error:", err);
@@ -87,7 +86,7 @@ export const PasswordRegisterForm: React.FC<PasswordRegisterFormProps> = ({
           setError(errorMessage || "Registration failed. Please try again.");
         }
       } else {
-        console.log("Unknown error type:", err);
+        console.error("Erro inesperado no cadastro.");
         setError("Registration failed. Please try again.");
       }
     } finally {
