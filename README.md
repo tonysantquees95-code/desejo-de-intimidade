@@ -1,5 +1,15 @@
 # Desejo de Intimidade — App
 
+[![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/desejo-de-intimidade?style=social)](https://github.com/tonysantquees95-code/desejo-de-intimidade/stargazers)
+
+⭐ **Curtiu? Deixe uma estrela!** Sou o Toni, desenvolvedor vibecode solo da Vetorial Tech — cada estrela ajuda a divulgar meu trabalho e meus projetos. Obrigado!
+
+⭐ **Liked it? Leave a star!** I'm Toni, a solo vibecode developer behind Vetorial Tech — every star helps spread the word about my work and projects. Thank you!
+
+## English
+
+Mobile app (Android and iOS) for the Desejo de Intimidade store, with discreet delivery.
+
 App para celular (Android e iOS) da loja **Desejo de Intimidade**, sex shop com entrega discreta.
 
 - Loja online: https://desejo-de-intimidade.floot.app
